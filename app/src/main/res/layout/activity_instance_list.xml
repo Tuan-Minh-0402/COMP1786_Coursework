@@ -1,0 +1,30 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:padding="16dp"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <TextView
+        android:id="@+id/textEmptyInstances"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="No instances found for this course."
+        android:gravity="center"
+        android:visibility="gone"
+        android:textSize="16sp"
+        android:textColor="@android:color/darker_gray"/>
+
+    <ListView
+        android:id="@+id/listViewInstances"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:divider="@android:color/darker_gray"
+        android:dividerHeight="1dp" />
+
+    <Button
+        android:id="@+id/buttonAddInstance"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Add New Instance" />
+</LinearLayout>

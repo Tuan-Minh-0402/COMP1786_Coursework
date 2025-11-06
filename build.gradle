@@ -1,0 +1,22 @@
+// The repositories block must be here for Gradle 8+
+buildscript {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+    dependencies {
+        classpath 'com.android.tools.build:gradle:8.6.1'
+    }
+}
+
+plugins {
+    // Add the Google Services Gradle plugin
+    id 'com.google.gms.google-services' version '4.4.4' apply false
+}
+
+
+
+task clean(type: Delete) {
+    delete rootProject.buildDir
+}

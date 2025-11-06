@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.example.universalyoga">
+    <uses-permission android:name="android.permission.INTERNET" />
+
+
+    <application
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="Universal Yoga"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.AppCompat.Light.NoActionBar">
+
+        <activity android:name=".FirebaseTest" />
+
+        <!-- MainActivity (Launcher screen) -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:label="Universal Yoga"
+            android:theme="@style/Theme.COMP1786_Coursework">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- AddCourseActivity -->
+        <activity
+            android:name=".ui.AddCourseActivity"
+            android:exported="true"
+            android:label="Add Course"
+            android:theme="@style/Theme.COMP1786_Coursework" />
+
+        <!-- CourseListActivity -->
+        <activity
+            android:name=".ui.CourseListActivity"
+            android:exported="true"
+            android:label="Course List"
+            android:theme="@style/Theme.COMP1786_Coursework" />
+
+        <!-- AddClassInstance -->
+        <activity android:name=".ui.AddInstanceActivity"
+            android:exported="false"
+            android:label="Add Class Instance"
+            android:theme="@style/Theme.COMP1786_Coursework" />
+
+        <!-- InstanceListActivity -->
+        <activity android:name=".ui.InstanceListActivity"
+            android:exported="false"
+            android:label="View Instances"
+            android:theme="@style/Theme.COMP1786_Coursework" />
+
+        <!-- SearchActivity -->
+        <activity android:name=".ui.SearchActivity"
+            android:exported="false"
+            android:theme="@style/Theme.COMP1786_Coursework"/>
+
+        <!-- EditInstanceActivity -->
+        <activity android:name=".ui.EditInstanceActivity"
+            android:exported="false"
+            android:theme="@style/Theme.COMP1786_Coursework"/>
+
+
+
+
+    </application>
+
+</manifest>

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "872492662495",
+    "project_id": "universalyogaadmin--pltm",
+    "storage_bucket": "universalyogaadmin--pltm.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:872492662495:android:bb8165a71ae61ebea7336a",
+        "android_client_info": {
+          "package_name": "com.example.universalyoga"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCInZDIxK4PsNfS0g9qgCmsgbwlL_xCdPo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
