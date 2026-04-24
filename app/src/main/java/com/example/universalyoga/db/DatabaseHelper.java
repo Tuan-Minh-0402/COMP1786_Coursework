@@ -110,6 +110,24 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         return db.rawQuery("SELECT * FROM " + TABLE_COURSE, null);
     }
 
+    public String getCourseDayOfWeekById(int courseId) {
+        SQLiteDatabase db = getReadableDatabase();
+        Cursor cursor = db.query(TABLE_COURSE,
+                new String[]{COLUMN_DAY},
+                COLUMN_COURSE_ID + "=?",
+                new String[]{String.valueOf(courseId)},
+                null, null, null);
+
+        String courseDay = null;
+        if (cursor != null) {
+            if (cursor.moveToFirst()) {
+                courseDay = cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_DAY));
+            }
+            cursor.close();
+        }
+        return courseDay;
+    }
+
     public void deleteCourse(int id) {
         SQLiteDatabase db = getWritableDatabase();
         db.delete(TABLE_COURSE, COLUMN_COURSE_ID + "=?", new String[]{String.valueOf(id)});

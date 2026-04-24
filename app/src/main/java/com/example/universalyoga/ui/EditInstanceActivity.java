@@ -15,7 +15,9 @@ import com.example.universalyoga.db.DatabaseHelper;
 import com.example.universalyoga.sync.FirestoreSyncManager;
 
 import java.util.Calendar;
-
+import java.util.Date;
+import java.util.Locale;
+import java.text.SimpleDateFormat;
 /**
  * Activity for editing an existing class instance.
  */
@@ -103,6 +105,25 @@ public class EditInstanceActivity extends AppCompatActivity {
             return;
         }
 
+        String courseDay = dbHelper.getCourseDayOfWeekById(courseId);
+        if (courseDay == null || courseDay.trim().isEmpty()) {
+            Toast.makeText(this, "Cannot validate date because course day was not found.", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        String instanceWeekDay = getWeekDayFromDate(date);
+        if (instanceWeekDay == null) {
+            Toast.makeText(this, "Invalid date format. Please select a valid date.", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        if (!instanceWeekDay.equalsIgnoreCase(courseDay.trim())) {
+            String message = "Selected date must be a " + courseDay.trim() + " because this course runs on " + courseDay.trim() + ".";
+            Toast.makeText(this, message, Toast.LENGTH_LONG).show();
+            return;
+        }
+
+
         int result = dbHelper.updateClassInstance(instanceId, date, teacher, comment);
         if (result > 0) {
             Toast.makeText(this, "Instance updated successfully!", Toast.LENGTH_SHORT).show();
@@ -113,6 +134,19 @@ public class EditInstanceActivity extends AppCompatActivity {
             finish();
         } else {
             Toast.makeText(this, "Error updating instance.", Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    private String getWeekDayFromDate(String dateString) {
+        try {
+            SimpleDateFormat parser = new SimpleDateFormat("d/M/yyyy", Locale.getDefault());
+            parser.setLenient(false);
+            Date parsedDate = parser.parse(dateString);
+            if (parsedDate == null) return null;
+            SimpleDateFormat dayFormatter = new SimpleDateFormat("EEEE", Locale.ENGLISH);
+            return dayFormatter.format(parsedDate);
+        } catch (Exception e) {
+            return null;
         }
     }
 

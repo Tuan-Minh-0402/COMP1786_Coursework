@@ -15,14 +15,15 @@ import com.example.universalyoga.sync.FirestoreSyncManager;
 
 public class AddCourseActivity extends AppCompatActivity {
 
-    private EditText editTextDay, editTextTime, editTextCapacity, editTextDuration,
+    private EditText editTextTime, editTextCapacity, editTextDuration,
             editTextPrice, editTextDescription, editTextExtraNote;
-    private Spinner spinnerType;
+    private Spinner spinnerDayOfWeek, spinnerType;
     private Button buttonSubmit;
 
     private DatabaseHelper dbHelper;
     private FirestoreSyncManager syncManager;
-
+    private final String[] daysOfWeek = {"Select day", "Monday", "Tuesday", "Wednesday", "Thursday",
+            "Friday", "Saturday", "Sunday"};
     private final String[] classTypes = {"Flow Yoga", "Aerial Yoga", "Family Yoga"};
 
     @Override
@@ -35,7 +36,7 @@ public class AddCourseActivity extends AppCompatActivity {
         syncManager = new FirestoreSyncManager(getApplicationContext());
 
         // Bind views
-        editTextDay = findViewById(R.id.editTextDay);
+        spinnerDayOfWeek = findViewById(R.id.spinnerDayOfWeek);
         editTextTime = findViewById(R.id.editTextTime);
         editTextCapacity = findViewById(R.id.editTextCapacity);
         editTextDuration = findViewById(R.id.editTextDuration);
@@ -45,7 +46,14 @@ public class AddCourseActivity extends AppCompatActivity {
         spinnerType = findViewById(R.id.spinnerType);
         buttonSubmit = findViewById(R.id.buttonSubmit);
 
-        // Setup spinner
+        // Setup day-of-week spinner
+        ArrayAdapter<String> dayAdapter = new ArrayAdapter<>(
+                this, android.R.layout.simple_spinner_item, daysOfWeek
+        );
+        dayAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        spinnerDayOfWeek.setAdapter(dayAdapter);
+
+        // Setup class type spinner
         ArrayAdapter<String> typeAdapter = new ArrayAdapter<>(
                 this, android.R.layout.simple_spinner_item, classTypes
         );
@@ -57,8 +65,7 @@ public class AddCourseActivity extends AppCompatActivity {
     }
 
     private void saveCourse() {
-        String day = editTextDay.getText().toString().trim();
-        String time = editTextTime.getText().toString().trim();
+        String day = spinnerDayOfWeek.getSelectedItem().toString();        String time = editTextTime.getText().toString().trim();
         String capacityStr = editTextCapacity.getText().toString().trim();
         String durationStr = editTextDuration.getText().toString().trim();
         String priceStr = editTextPrice.getText().toString().trim();
@@ -66,7 +73,12 @@ public class AddCourseActivity extends AppCompatActivity {
         String description = editTextDescription.getText().toString().trim();
         String extraNote = editTextExtraNote.getText().toString().trim();
 
-        if (day.isEmpty() || time.isEmpty() || capacityStr.isEmpty()
+        if ("Select day".equals(day)) {
+            Toast.makeText(this, "Please select a day of week.", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        if (time.isEmpty() || capacityStr.isEmpty()
                 || durationStr.isEmpty() || priceStr.isEmpty()) {
             Toast.makeText(this, "Please fill in all required fields.", Toast.LENGTH_SHORT).show();
             return;
@@ -96,7 +108,7 @@ public class AddCourseActivity extends AppCompatActivity {
     }
 
     private void clearForm() {
-        editTextDay.setText("");
+        spinnerDayOfWeek.setSelection(0);
         editTextTime.setText("");
         editTextCapacity.setText("");
         editTextDuration.setText("");
